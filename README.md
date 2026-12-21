@@ -79,3 +79,21 @@ The highest offer doesn’t always leave you with the most money. **Earnings est
 **Monthly financial reports** show how quickly you’re paying down your debt. Pay it off and you’ll earn the title of **The Sawit Monarch (SSS)**. The local leaderboard records the ten best finishes on your device, so you can try to beat your own record or challenge a friend to pay off the debt sooner.
 
 ![Copyright disclaimer. Anime elements are used for reference and creative inspiration. All rights belong to their respective owners.](assets/disclaimer-en.png)
+
+---
+
+## Hak cipta dan kredit
+
+**Solo Sawiting** adalah proyek tugas akhir independen yang terinspirasi oleh *Solo Leveling*, novel karya Chugong. h-goon mengadaptasi novel tersebut menjadi [komik](https://yenpress.com/series/solo-leveling-comic) dengan ilustrasi karya DUBU (REDICE STUDIO). Versi digital komik ini juga tersedia di [Tappytoon](https://www.tappytoon.com/en/book/solo-leveling-official).
+
+Hak cipta atas karya asli, karakter, dan ilustrasi *Solo Leveling* tetap berada pada pemegang hak masing-masing. Proyek ini tidak berafiliasi dengan kreator, penerbit, maupun tim produksi anime *Solo Leveling*.
+
+[Anime Solo Leveling](https://sololeveling-anime.net/) © Solo Leveling Animation Partners
+
+## Copyright and credits
+
+**Solo Sawiting** is an independent student project inspired by *Solo Leveling*, a novel by Chugong. h-goon adapted the novel into a [comic](https://yenpress.com/series/solo-leveling-comic) illustrated by DUBU (REDICE STUDIO). The digital comic is also available on [Tappytoon](https://www.tappytoon.com/en/book/solo-leveling-official).
+
+The respective rights holders retain all rights to the original *Solo Leveling* story, characters, and artwork. This project has no affiliation with the creators, publishers, or anime production team behind *Solo Leveling*.
+
+[Official Solo Leveling anime](https://sololeveling-anime.net/) © Solo Leveling Animation Partners
