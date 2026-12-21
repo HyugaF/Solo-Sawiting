@@ -6,6 +6,10 @@ Di **Solo Sawiting (CLI)**, tiga blok kebun sawit dan utang **Rp17.400.000** dat
 
 ## Mulai bermain
 
+Pengguna Windows 64-bit (x64) bisa [**mengunduh solo-sawiting.exe**](https://github.com/HyugaF/Solo-Sawiting/raw/refs/heads/main/windows/solo-sawiting.exe) dan langsung bermain tanpa memasang GCC. Kalau kamu sudah mengunduh ZIP proyek ini, ekstrak dulu isinya. Klik dua kali `solo-sawiting.exe` di folder [windows](windows/) untuk menjalankan game.
+
+### Kompilasi dari kode sumber
+
 Untuk mengompilasi Solo Sawiting di Linux, macOS, atau Windows, kamu perlu GCC yang mendukung C11 beserta pustaka standar C. Di Windows, kamu bisa memakai GCC dari MinGW-w64.
 
 Di halaman GitHub proyek ini, pilih **Code → Download ZIP**. Ekstrak isinya ke folder yang memberi kamu akses baca dan tulis agar game bisa menyimpan kemajuanmu. Buka terminal di folder yang berisi `main.c` dan `sawit.h`, lalu ketik `gcc --version` untuk memastikan GCC sudah terpasang.
