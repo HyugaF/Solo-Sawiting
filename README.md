@@ -1,99 +1,115 @@
-[![Solo Sawiting, proyek akhir Praktikum Konsep Pemrograman. Klik untuk mulai bermain.](assets/banner.png)](#mulai-bermain)
+[![Solo Sawiting, proyek akhir Praktikum Konsep Pemrograman.](assets/banner.png)](#cara-kompilasi-dan-menjalankan)
 
-[Read in English](#english)
+# Solo Sawiting (CLI)
 
-Di **Solo Sawiting (CLI)**, tiga blok kebun sawit dan utang **Rp17.400.000** datang satu paket. Kamu punya waktu sampai penjualan Desember untuk melunasinya. Setiap bulan, kamu menentukan berapa kilogram sawit yang akan dijual ke pabrik, koperasi, atau pengepul. Uang yang tersisa setelah membayar biaya kebun dan ongkos kirim langsung menjadi cicilan bulan itu.
+**Solo Sawiting** adalah game simulasi manajemen perkebunan kelapa sawit berbasis *Command Line Interface* (CLI) yang ditulis dalam bahasa C (standar C11). Proyek ini disusun sebagai Tugas Akhir Praktikum Konsep Pemrograman (Responsi 2) di Program Studi Informatika, Universitas Sebelas Maret.
+
+- **Penyusun:** Farrel Hyuga Adeyahyan
+- **NIM:** 21114012610050
+- **Bahasa / Standar:** C (C11, pustaka standar saja)
+
+---
+
+## Ringkasan Permainan
 
 ![Informasi permainan Solo Sawiting](assets/information.png)
 
-## Mulai bermain
+Pemain mengelola tiga blok kebun sawit (`Blok A`, `Blok B`, dan `Blok C`) dengan tanggungan utang awal sebesar **Rp17.400.000** (`UTANG_AWAL`). Tugas pemain adalah melunasi seluruh utang tersebut paling lambat pada penutupan bulan ke-12 (`Desember`).
 
-Pengguna Windows 64-bit (x64) bisa [**mengunduh solo-sawiting.exe**](https://github.com/HyugaF/Solo-Sawiting/raw/refs/heads/main/windows/solo-sawiting.exe) dan langsung bermain tanpa memasang GCC. Kalau kamu sudah mengunduh ZIP proyek ini, ekstrak dulu isinya. Klik dua kali `solo-sawiting.exe` di folder [windows](windows/) untuk menjalankan game.
+Setiap bulan, pemain mengalokasikan hasil panen Tandan Buah Segar (TBS) ke tiga pilihan pembeli yang memiliki harga triwulanan, batas kuota, dan ongkos kirim masing-masing:
 
-### Kompilasi dari kode sumber
+| ID | Pembeli | Kuota per Bulan | Ongkos Kirim per Kiriman | Harga Triwulan I-IV (Rp/kg) |
+|----|---------|-----------------|--------------------------|-----------------------------|
+| 1 | Pabrik | 1.800 kg | Rp600.000 | 2.700 / 2.620 / 2.590 / 2.800 |
+| 2 | Koperasi | 1.200 kg | Rp180.000 | 2.470 / 2.550 / 2.380 / 2.540 |
+| 3 | Pengepul | 3.000 kg | Rp0 | 2.190 / 2.160 / 2.280 / 2.240 |
 
-Untuk mengompilasi Solo Sawiting di Linux, macOS, atau Windows, kamu perlu GCC yang mendukung C11 beserta pustaka standar C. Di Windows, kamu bisa memakai GCC dari MinGW-w64.
+### Aturan Perhitungan dan Alokasi
 
-Di halaman GitHub proyek ini, pilih **Code → Download ZIP**. Ekstrak isinya ke folder yang memberi kamu akses baca dan tulis agar game bisa menyimpan kemajuanmu. Buka terminal di folder yang berisi `main.c` dan `sawit.h`, lalu ketik `gcc --version` untuk memastikan GCC sudah terpasang.
+- Total panen bulanan tetap dari `Januari` sampai `Desember` (dimulai dari `1.200 kg` pada Januari hingga puncak `2.600 kg` pada Agustus).
+- Setiap rencana pengiriman harus bernilai positif dan merupakan **kelipatan 100 kg**, tanpa melebihi kuota pembeli maupun sisa panen yang belum dialokasikan.
+- Satu pembeli hanya dapat menerima **satu pengiriman per bulan**. Perubahan jumlah dilakukan melalui menu ubah berat atau hapus pengiriman.
+- Biaya operasional kebun dikenakan sebesar **Rp1.500/kg** (`BIAYA_KG`) dari total panen bulan berjalan.
+- Perhitungan akhir bulan:
+  - `Pendapatan bersih = Penjualan kotor - Total ongkos kirim - Biaya operasional`
+  - `Sisa utang` otomatis berkurang sebesar pendapatan bersih. Jika pendapatan bersih melebihi sisa utang, selisihnya dicatat sebagai `surplus`.
+- Peringkat (*rank*) pemain meningkat mengikuti persentase pelunasan utang, mulai dari `E - Petani Pemula` (< 10%) hingga `SSS - The Sawit Monarch` (100%).
 
-Begitu nomor versi GCC muncul, kamu bisa mengompilasi keenam file `.c` menjadi satu program. Jika kamu menggunakan terminal Linux, macOS, atau Git Bash, jalankan kedua perintah berikut secara berurutan.
+---
 
-```bash
-gcc -std=c11 *.c -o solo-sawiting
-./solo-sawiting
-```
-
-Di Windows PowerShell, gunakan perintah berikut sebagai gantinya. Setelah kompilasi selesai, baris kedua akan membuka menu utama Solo Sawiting.
-
-```powershell
-gcc -std=c11 main.c kebun.c transaksi.c keuangan.c penyimpanan.c terminal.c -o solo-sawiting.exe
-.\solo-sawiting.exe
-```
+## Fitur Program
 
 ![Fitur permainan Solo Sawiting](assets/features.png)
 
-**Solo Sawiting ringan dan bisa dimainkan tanpa internet.** Laptop yang biasa kamu pakai untuk kuliah pun cukup untuk mengelola tiga blok kebun sawit. Berkat penyimpanan otomatis setiap pergantian bulan, kamu bisa bermain sebentar di sela kuliah dan melanjutkannya di rumah.
-
-Harga jual tertinggi belum tentu memberi keuntungan terbesar. Dengan **estimasi pendapatan**, kamu bisa mencoba berbagai strategi penjualan dan membandingkan hasil bersihnya sebelum mengambil keputusan. Biaya kebun dan ongkos kirim sudah masuk hitungan, jadi kalkulator boleh istirahat.
-
-**Statistik keuangan** memperlihatkan seberapa cepat utangmu berkurang dari bulan ke bulan. Begitu lunas, kamu menyandang gelar **The Sawit Monarch (SSS)**. Papan peringkat lokal menyimpan sepuluh kemenangan terbaik, jadi kamu bisa mengejar rekor pribadi atau menantang teman untuk melunasi utang lebih cepat.
-
-![Penafian hak cipta. Elemen anime digunakan sebagai referensi dan inspirasi kreatif. Hak cipta tetap milik pemilik masing-masing.](assets/disclaimer-id.png)
+1. **Menu Utama:** Memulai permainan baru, melanjutkan sesi tersimpan (`save.txt`), melihat papan peringkat (`rekor.txt`), membuka panduan bermain, dan keluar program.
+2. **Dashboard Kebun:** Menampilkan bulan aktif (`1/12` s.d. `12/12`), nama petani, *rank*, sisa utang, persentase pelunasan, rincian hasil panen per blok, dan alokasi TBS.
+3. **Informasi Penawaran Pembeli:** Menampilkan harga beli triwulan aktif, kuota maksimal, ongkos kirim tetap, serta tarif biaya operasional per kilogram.
+4. **Pengelolaan Pengiriman (Linked List):** Menambah rencana kiriman, menampilkan daftar rencana, mencari transaksi berdasarkan ID (`#`), mengubah berat kiriman, serta menghapus rencana sebelum penjualan dikonfirmasi.
+5. **Estimasi Pendapatan:** Menghitung proyeksi penjualan kotor, total ongkos kirim, biaya operasional, pendapatan bersih, dan sisa utang sebelum menutup bulan.
+6. **Konfirmasi Penjualan & Tutup Bulan:** Mengunci seluruh transaksi bulan berjalan, memperbarui utang, dan mencatat rekap bulanan.
+7. **Riwayat & Statistik Keuangan:** Menampilkan seluruh kiriman yang telah selesai dan tabel rekap produksi serta keuangan dari bulan pertama hingga bulan terakhir yang selesai.
+8. **Penyimpanan & Papan Peringkat Lokal:** Menyimpan progres otomatis saat pergantian bulan dan kembali ke menu utama (`save.txt` berformat header `SAWIT1`), serta menyimpan hingga 10 kemenangan terbaik di `rekor.txt` berdasarkan bulan pelunasan tercepat dan surplus tertinggi.
 
 ---
 
-## English
+## Struktur Proyek
 
-In **Solo Sawiting (CLI)**, you get three plots of oil palm trees and **Rp17,400,000** in debt to go with them. You have until the December sale to pay it off. Each month, you decide how much of your harvest to sell to the mill, the cooperative, or a local trader. Once you cover farm and delivery costs, the rest goes straight toward your debt.
+| Berkas | Peran |
+|--------|-------|
+| `sawit.h` | Definisi konstanta aturan permainan, `struct` (`Pembeli`, `Transaksi`, `Rekap`, `Pemain`, `Rekor`), dan deklarasi fungsi antarmodul. |
+| `main.c` | Titik masuk (`main`), alur menu utama, menu kebun, validasi mulai sesi, konfirmasi akhir bulan, dan penentuan menang/kalah. |
+| `kebun.c` | Data statis bulan, tabel panen 2D, profil pembeli, harga triwulanan 2D, perhitungan panen, penentuan *rank*, serta tampilan penawaran dan dashboard kebun. |
+| `transaksi.c` | Operasi *Single Linked List* (`Transaksi`) untuk tambah, cari berdasarkan ID, ubah berat, hapus, tampilkan daftar, dan pembebasan memori (`free`). |
+| `keuangan.c` | Perhitungan rekap bulanan, rekursi akumulasi hasil transaksi selesai (`hitungHasilTransaksi`), tampilan estimasi, tutup bulan, dan tabel statistik. |
+| `penyimpanan.c` | Penyimpanan dan pemuatan file `save.txt` dan `rekor.txt` dengan validasi format baris serta penulisan aman lewat file sementara. |
+| `terminal.c` | Pembersihan layar lintas platform, pembacaan string aman via `fgets`, konversi angka tervalidasi (`strtol`), validasi nama, dan pemformatan rupiah. |
+| `windows/solo-sawiting.exe` | Berkas biner bawaan untuk Windows 64-bit. |
 
-### Getting started
+---
 
-On 64-bit Windows (x64), you can [**download solo-sawiting.exe**](https://github.com/HyugaF/Solo-Sawiting/raw/refs/heads/main/windows/solo-sawiting.exe) and play without installing GCC. If you already have the project ZIP, extract it and double-click `solo-sawiting.exe` in the [windows folder](windows/). The game menus are in Indonesian. Choose **Permainan baru** to start a new game or **Lanjutkan permainan** to resume a saved game.
+## Cara Kompilasi dan Menjalankan
 
-#### Building from source
+Program hanya menggunakan pustaka standar C (`stdio.h`, `stdlib.h`, `stdbool.h`, `string.h`, `limits.h`, `errno.h`, `ctype.h`) dan dikompilasi dengan standar **C11**.
 
-To build Solo Sawiting on Linux, macOS, or Windows, you’ll need GCC with C11 support and the C standard library. On Windows, you can use GCC from MinGW-w64.
-
-On the project’s GitHub page, select **Code → Download ZIP**. Extract the archive to a folder where you have read and write access so the game can save your progress. Open a terminal in the folder containing `main.c` and `sawit.h`, then run `gcc --version` to check that GCC is installed.
-
-Once you see the version number, you’re ready to compile all six `.c` files into a single program. On Linux, macOS, or Git Bash, run these commands in order.
+### Linux, macOS, atau Git Bash
 
 ```bash
-gcc -std=c11 *.c -o solo-sawiting
+gcc -std=c11 -Wall -Wextra main.c kebun.c transaksi.c keuangan.c penyimpanan.c terminal.c -o solo-sawiting
 ./solo-sawiting
 ```
 
-If you’re using Windows PowerShell, use the commands below. The first builds the executable, and the second opens the main menu.
+### Windows (PowerShell)
 
 ```powershell
-gcc -std=c11 main.c kebun.c transaksi.c keuangan.c penyimpanan.c terminal.c -o solo-sawiting.exe
+gcc -std=c11 -Wall -Wextra main.c kebun.c transaksi.c keuangan.c penyimpanan.c terminal.c -o solo-sawiting.exe
 .\solo-sawiting.exe
 ```
 
-### Features
-
-**Solo Sawiting is lightweight and runs offline.** The same laptop you take to class can handle all three plots. The game saves automatically at the end of each month, so you can play between classes and pick up where you left off at home.
-
-The highest offer doesn’t always leave you with the most money. **Earnings estimates** let you compare different ways to split your harvest before you commit to a sale. They already account for farm and delivery costs, so you can give your calculator a break.
-
-**Monthly financial reports** show how quickly you’re paying down your debt. Pay it off and you’ll earn the title of **The Sawit Monarch (SSS)**. The local leaderboard records the ten best finishes on your device, so you can try to beat your own record or challenge a friend to pay off the debt sooner.
-
-![Copyright disclaimer. Anime elements are used for reference and creative inspiration. All rights belong to their respective owners.](assets/disclaimer-en.png)
+> **Catatan Teknis Mode Penyimpanan (`fopen` `"wx"`):**
+> Fungsi `bukaFileTulis()` di `penyimpanan.c` menggunakan mode `"wx"` (fitur standar C11 untuk membuka file baru secara eksklusif). Pada Windows, pustaka runtime lama `msvcrt.dll` yang digunakan sebagian distribusi MinGW tidak mendukung sub-specifier `"x"`, sehingga pembuatan `save.txt` atau `rekor.txt` bisa gagal dengan pesan periksa izin tulis. Gunakan lingkungan dengan dukungan pustaka C11 penuh (Linux, macOS, WSL, atau toolchain Windows yang mendukung `"wx"`, misalnya UCRT C11) di folder yang memiliki izin baca dan tulis.
 
 ---
 
-## Hak cipta dan kredit
+## Penerapan Materi Praktikum
 
-**Solo Sawiting** adalah proyek tugas akhir independen yang terinspirasi oleh *Solo Leveling*, novel karya Chugong. h-goon mengadaptasi novel tersebut menjadi [komik](https://yenpress.com/series/solo-leveling-comic) dengan ilustrasi karya DUBU (REDICE STUDIO). Versi digital komik ini juga tersedia di [Tappytoon](https://www.tappytoon.com/en/book/solo-leveling-official).
+| No | Materi | Lokasi Penerapan Utama |
+|----|--------|------------------------|
+| 1 | Data Type & Variable | `sawit.h` (`#define`, `int`, `const char *`, `bool`), `kebun.c` (`double`) |
+| 2 | Operators & Expression | `hitungPendapatanBulan()` dan `tutupBulan()` di `keuangan.c` |
+| 3 | Conditional | `mainkan()` (`switch-case`), `tentukanRank()` (`if`), `kelolaPengiriman()` |
+| 4 | Loop | `main()` (`do-while`), `mainkan()` (`for`), `tampilStatistik()` (*nested loop*), `cariTransaksi()` (`while`) |
+| 5 | Array (1D & 2D) | `namaBulan[12]`, `rekap[12]`, `panen[12][3]`, `harga[4][3]` |
+| 6 | Function & Procedure | Pemisahan fungsi bernilai balik (`hitungPanen`, `sisaPanen`) dan prosedur `void` (`tampilKebun`, `tampilPenawaran`) |
+| 7 | Pointers | Pointer ke struct (`Pemain *`, `Transaksi *`), *pointer-to-pointer* (`Transaksi **`), `malloc` & `free` |
+| 8 | String | `fgets`, `strcspn`, `strlen`, `strcpy`, `strcmp`, `strspn`, `strchr` di `terminal.c` dan `penyimpanan.c` |
+| 9 | Struct | `Pembeli`, `Transaksi`, `Rekap`, `Pemain`, `Rekor` di `sawit.h` |
+| 10 | Single Linked List | `cariTransaksi()`, `tambahTransaksi()`, `ubahTransaksi()`, `hapusTransaksi()`, `tampilTransaksi()`, `bebaskanTransaksi()` di `transaksi.c` |
+| 11 | Recursion | `hitungHasilTransaksi()` di `keuangan.c` untuk menjumlahkan hasil bersih transaksi selesai secara rekursif |
 
-Hak cipta atas karya asli, karakter, dan ilustrasi *Solo Leveling* tetap berada pada pemegang hak masing-masing. Proyek ini tidak berafiliasi dengan kreator, penerbit, maupun tim produksi anime *Solo Leveling*.
+---
 
-[Anime Solo Leveling](https://sololeveling-anime.net/) © Solo Leveling Animation Partners
+## Kredit dan Penafian
 
-## Copyright and credits
+![Penafian hak cipta. Elemen anime digunakan sebagai referensi dan inspirasi kreatif. Hak cipta tetap milik pemilik masing-masing.](assets/disclaimer-id.png)
 
-**Solo Sawiting** is an independent student project inspired by *Solo Leveling*, a novel by Chugong. h-goon adapted the novel into a [comic](https://yenpress.com/series/solo-leveling-comic) illustrated by DUBU (REDICE STUDIO). The digital comic is also available on [Tappytoon](https://www.tappytoon.com/en/book/solo-leveling-official).
-
-The respective rights holders retain all rights to the original *Solo Leveling* story, characters, and artwork. This project has no affiliation with the creators, publishers, or anime production team behind *Solo Leveling*.
-
-[Official Solo Leveling anime](https://sololeveling-anime.net/) © Solo Leveling Animation Partners
+Penamaan proyek **Solo Sawiting** dan gelar *rank* dalam permainan terinspirasi secara kreatif dari seri *Solo Leveling* (novel karya Chugong serta adaptasi komik oleh h-goon dan DUBU / REDICE STUDIO). Seluruh hak cipta karya asli tersebut tetap menjadi milik pemegang hak masing-masing; proyek ini merupakan karya akademik independen tanpa afiliasi resmi.
