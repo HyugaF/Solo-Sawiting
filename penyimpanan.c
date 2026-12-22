@@ -1,5 +1,6 @@
 #include "sawit.h"
 
+#include <errno.h>
 #include <limits.h>
 #include <stdio.h>
 #include <string.h>
@@ -32,11 +33,24 @@ static bool bacaNilai(FILE *file, int nilai[], int jumlah)
     return !*teks;
 }
 
+// Untuk membuka file baru secara aman tanpa menimpa file yang sudah ada
+static FILE *bukaFileBaru(const char *jalur)
+{
+    errno = 0;
+    FILE *ada = fopen(jalur, "r");
+    if (ada) {
+        fclose(ada);
+        return NULL;
+    }
+    if (errno != ENOENT) return NULL;
+    return fopen(jalur, "w");
+}
+
 // Untuk menyiapkan file penyimpanan
 static FILE *bukaFileTulis(const char *tujuan, char namaTulis[64])
 {
     strcpy(namaTulis, tujuan);
-    FILE *file = fopen(tujuan, "wx");
+    FILE *file = bukaFileBaru(tujuan);
     if (file) return file;
 
     FILE *lama = fopen(tujuan, "r");
@@ -48,7 +62,7 @@ static FILE *bukaFileTulis(const char *tujuan, char namaTulis[64])
 
     for (int i = 0; i < 10; i++) {
         snprintf(namaTulis, 64, "%s.tmp%d", tujuan, i);
-        file = fopen(namaTulis, "wx");
+        file = bukaFileBaru(namaTulis);
         if (file) return file;
     }
     return NULL;

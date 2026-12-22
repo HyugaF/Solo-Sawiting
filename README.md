@@ -41,8 +41,7 @@ gcc -std=c11 -Wall -Wextra main.c kebun.c transaksi.c keuangan.c penyimpanan.c t
 .\solo-sawiting.exe
 ```
 
-> **Catatan Mode Penyimpanan (`fopen` `"wx"`):**
-> Modul `penyimpanan.c` menggunakan mode `"wx"` dari standar C11 untuk membuat berkas secara eksklusif. Pada Windows, pustaka runtime lama `msvcrt.dll` yang dipakai sebagian build MinGW belum mendukung sub-specifier `"x"`, sehingga penulisan `save.txt` atau `rekor.txt` dapat gagal. Jalankan di lingkungan yang mendukung penuh `fopen("wx")` (seperti Linux, macOS, WSL, atau toolchain Windows berbasis UCRT C11) pada folder dengan izin baca dan tulis.
+> **Catatan:** Jalankan program di folder yang memiliki izin baca dan tulis agar berkas `save.txt` dan `rekor.txt` dapat dibuat dan diperbarui.
 
 ![Fitur permainan Solo Sawiting](assets/features.png)
 
@@ -122,8 +121,7 @@ gcc -std=c11 -Wall -Wextra main.c kebun.c transaksi.c keuangan.c penyimpanan.c t
 .\solo-sawiting.exe
 ```
 
-> **Note on `"wx"` File Mode (`fopen`):**
-> `penyimpanan.c` opens save files with the C11 exclusive write mode `"wx"`. On Windows, older `msvcrt.dll` runtimes used by some MinGW builds do not support the `"x"` sub-specifier, causing `save.txt` or `rekor.txt` creation to fail. Run the program in an environment with full C11 `fopen("wx")` support (such as Linux, macOS, WSL, or a UCRT-based Windows C11 toolchain) inside a writable directory.
+> **Note:** Run the program inside a folder with read and write permissions so it can create and update `save.txt` and `rekor.txt`.
 
 ### Features
 
